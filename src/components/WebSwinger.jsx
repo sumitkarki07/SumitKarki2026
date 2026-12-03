@@ -4,8 +4,9 @@ import { scrollToSection } from '../utils/scroll';
 const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Work' },
-  { id: 'leadership', label: 'Leadership' },
+  { id: 'research', label: 'Research' },
   { id: 'projects', label: 'Projects' },
+  { id: 'leadership', label: 'Leadership' },
   { id: 'skills', label: 'Skills' },
   { id: 'awards', label: 'Awards' },
   { id: 'contact', label: 'Contact' },
@@ -144,6 +145,7 @@ const DesktopSwinger = () => {
             key={section.id}
             type="button"
             title={section.label}
+            aria-label={`Go to ${section.label}`}
             onClick={() => scrollToSection(`#${section.id}`)}
             className="pointer-events-auto group relative"
           >
@@ -154,7 +156,7 @@ const DesktopSwinger = () => {
                   : 'bg-ink/25 group-hover:bg-teal'
               }`}
             />
-            <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-cream opacity-0 transition group-hover:opacity-100">
+            <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-cream opacity-0 transition group-hover:opacity-100">
               {section.label}
             </span>
           </button>

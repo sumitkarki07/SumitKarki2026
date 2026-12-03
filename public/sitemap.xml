@@ -4,9 +4,19 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.sumit-karki.com.np/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.sumit-karki.com.np/Image/sumit-karki-headshot-uwgb.jpg</image:loc>
+      <image:title>Sumit Karki, applied AI and software engineering, UW–Green Bay</image:title>
+      <image:caption>Headshot of Sumit Karki, University of Wisconsin–Green Bay software engineering student</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sumit-karki.com.np/Image/hackgb-2026-organizing-team.jpg</image:loc>
+      <image:title>HackGB 2026 organizing team</image:title>
+      <image:caption>The HackGB 2026 organizing team, including Sumit Karki, at UW–Green Bay's first collegiate hackathon</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://www.sumit-karki.com.np/Image/sumit-karki-uwgb-green-bay.jpg</image:loc>
       <image:title>Sumit Karki (SK), UW–Green Bay software engineering student</image:title>

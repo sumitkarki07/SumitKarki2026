@@ -12,14 +12,10 @@ const CountUp = ({
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   const [value, setValue] = useState(0);
+  const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
-    if (!inView) return undefined;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setValue(end);
-      return undefined;
-    }
+    if (!inView || reduced) return undefined;
 
     const start = performance.now();
     let frame = 0;
@@ -31,12 +27,14 @@ const CountUp = ({
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView, end, duration]);
+  }, [inView, reduced, end, duration]);
+
+  const shown = reduced ? end : value;
 
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {value.toLocaleString(undefined, {
+      {shown.toLocaleString(undefined, {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,
       })}

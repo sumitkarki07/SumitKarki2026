@@ -1,282 +1,210 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FaEnvelope, FaLinkedin, FaGithub, FaPhone, FaArrowRight, FaChevronDown } from 'react-icons/fa';
-import { personalInfo, projects } from '../data/portfolioData';
+import { motion } from 'framer-motion';
+import {
+  FaArrowRight,
+  FaEnvelope,
+  FaFileAlt,
+  FaGithub,
+  FaLinkedin,
+  FaRocket,
+  FaTrophy,
+} from 'react-icons/fa';
+import { hero, personalInfo } from '../data/portfolioData';
 import { scrollToSection } from '../utils/scroll';
+import CountUp from './CountUp';
 
-const featured = projects[0];
+const ease = [0.22, 1, 0.36, 1];
 
-const highlights = [
-  {
-    id: 'role',
-    label: 'Current role',
-    value: 'Web Developer, uwgb.edu',
-    detail: 'Student Web Developer at UWGB DoIT since April 2026. Production work on uwgb.edu, accessibility, and structured debugging across authentication and APIs.',
-  },
-  {
-    id: 'research',
-    label: 'Research',
-    value: 'IEEE EPS · HVAC digital twin',
-    detail: 'Built a data-driven digital twin for Brown County HVAC systems using Honeywell telemetry and Random Forest models.',
-  },
-  {
-    id: 'gpa',
-    label: 'GPA',
-    value: '3.82 / 4.00',
-    detail: 'B.S. Software Engineering, expected May 2028. Dean’s List for three semesters, Phoenix Scholar, and AITP award.',
-  },
-  {
-    id: 'community',
-    label: 'Community',
-    value: 'VP, GDG on Campus',
-    detail: 'Co-founded the campus Google Developer Groups chapter, grew membership past 100, and leads technical planning for HackGB.',
-  },
+const badgeIcons = { trophy: FaTrophy, paper: FaFileAlt, rocket: FaRocket };
+
+const badgePlacement = [
+  'left-0 top-6 sm:-left-8 animate-float-slow',
+  'right-0 top-[44%] sm:-right-8 animate-float-slow delay-1',
+  'bottom-6 left-2 sm:-left-4 animate-float-slow delay-2',
 ];
 
-const Hero = () => {
-  const [openFeatured, setOpenFeatured] = useState(false);
-  const [openHighlight, setOpenHighlight] = useState(null);
+const badgeTone = ['bg-gold/25 text-coral-deep', 'bg-mist text-teal', 'bg-coral/15 text-coral'];
 
-  return (
-    <section id="top" className="relative overflow-hidden pt-20 pb-12 sm:min-h-[90vh] sm:pt-28 sm:pb-24">
-      <div className="absolute -left-24 top-32 hidden h-72 w-72 rounded-full bg-peach/70 blur-3xl sm:block" />
-      <div className="absolute -right-16 bottom-20 hidden h-80 w-80 rounded-full bg-mist/80 blur-3xl sm:block" />
-      <div className="absolute left-1/3 top-1/2 h-40 w-40 rounded-full bg-gold/20 blur-3xl sm:h-56 sm:w-56" />
+const fadeUp = (delay) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease },
+});
 
-      <div className="relative z-10 mx-auto grid max-w-6xl items-start gap-8 px-4 pt-6 sm:gap-12 sm:px-6 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <header>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-coral/30 bg-cream/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-coral sm:mb-6 sm:text-xs sm:tracking-[0.18em]"
-          >
-            <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-coral" />
-            Open to internships
-          </motion.div>
+const Hero = () => (
+  <section
+    id="top"
+    aria-labelledby="hero-title"
+    className="relative overflow-hidden pt-24 pb-14 sm:pt-32 sm:pb-20"
+  >
+    <div className="absolute -left-24 top-32 hidden h-72 w-72 rounded-full bg-peach/70 blur-3xl sm:block" />
+    <div className="absolute -right-16 bottom-20 hidden h-80 w-80 rounded-full bg-mist/80 blur-3xl sm:block" />
+    <div className="absolute left-1/3 top-1/2 h-40 w-40 rounded-full bg-gold/20 blur-3xl sm:h-56 sm:w-56" />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[2.65rem] font-extrabold leading-[0.95] tracking-tight text-ink sm:text-6xl md:text-7xl"
-          >
-            <span className="sr-only">Sumit Karki, also known as Sumit Karki SK, UW–Green Bay student in Green Bay, Wisconsin. </span>
-            Sumit
-            <br />
-            <span className="scribble-underline text-coral">Karki</span>
-          </motion.h1>
+    <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+      <div>
+        <motion.p
+          {...fadeUp(0)}
+          className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-teal/25 bg-cream/90 px-3 py-1.5 text-xs font-semibold text-teal sm:text-sm"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
+          </span>
+          Open to internships and research roles
+        </motion.p>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55 }}
-            className="mt-4 text-base text-ink-soft sm:mt-6 sm:text-xl"
-          >
-            {personalInfo.headline}
-          </motion.h2>
+        <motion.h1
+          id="hero-title"
+          {...fadeUp(0.05)}
+          className="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl"
+        >
+          Sumit Karki
+        </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65 }}
-            className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft sm:mt-5 sm:text-lg"
-          >
-            {personalInfo.tagline}
-          </motion.p>
+        <motion.p {...fadeUp(0.12)} className="mt-3 text-base font-medium text-teal sm:text-lg">
+          {hero.role}
+        </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75 }}
-            className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap"
-          >
-            <button
-              type="button"
-              onClick={() => scrollToSection('#contact')}
-              className="w-full rounded-full bg-coral px-6 py-3.5 font-semibold text-cream shadow-[0_14px_30px_rgba(228,90,60,0.35)] transition hover:-translate-y-0.5 hover:bg-coral-deep sm:w-auto sm:px-7"
+        <motion.p
+          {...fadeUp(0.2)}
+          className="mt-7 max-w-xl text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl"
+        >
+          {hero.statementLead}{' '}
+          <span className="relative inline-block whitespace-nowrap text-coral">
+            {hero.statementAccent}
+            <motion.svg
+              aria-hidden
+              viewBox="0 0 300 14"
+              preserveAspectRatio="none"
+              className="absolute -bottom-1.5 left-0 h-2.5 w-full"
             >
-              Get in touch
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('#projects')}
-              className="w-full rounded-full border-2 border-ink/15 bg-cream px-6 py-3.5 font-semibold text-ink transition hover:-translate-y-0.5 hover:border-teal hover:text-teal sm:w-auto sm:px-7"
-            >
-              View selected work
-            </button>
-          </motion.div>
+              <motion.path
+                d="M3 9c60-9 120 5 180-2 40-5 80 1 114 0"
+                fill="none"
+                stroke="#1a7a6d"
+                strokeWidth="4"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.9, delay: 0.8, ease }}
+              />
+            </motion.svg>
+          </span>
+          .
+        </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.88 }}
-            className="mt-6 flex gap-3 sm:mt-10 sm:gap-4"
+        <motion.p
+          {...fadeUp(0.3)}
+          className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg"
+        >
+          {hero.intro}
+        </motion.p>
+
+        <motion.div
+          {...fadeUp(0.4)}
+          className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+        >
+          <button
+            type="button"
+            onClick={() => scrollToSection('#projects')}
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-coral px-6 py-3.5 font-semibold text-cream shadow-[0_14px_30px_rgba(228,90,60,0.3)] transition hover:-translate-y-0.5 hover:bg-coral-deep sm:px-7"
           >
+            View my work
+            <FaArrowRight className="transition-transform group-hover:translate-x-1" size={13} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection('#contact')}
+            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/15 bg-cream px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5 hover:border-teal hover:text-teal sm:px-7"
+          >
+            Contact me
+          </button>
+          <div className="flex gap-2.5 sm:ml-2">
             {[
-              { icon: FaEnvelope, href: `mailto:${personalInfo.email}`, label: 'Email' },
               { icon: FaLinkedin, href: personalInfo.linkedin, label: 'LinkedIn' },
               { icon: FaGithub, href: personalInfo.github, label: 'GitHub' },
-              { icon: FaPhone, href: `tel:${personalInfo.phone}`, label: 'Phone' },
+              { icon: FaEnvelope, href: `mailto:${personalInfo.email}`, label: 'Email' },
             ].map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel={href.startsWith('http') ? 'me noopener noreferrer' : undefined}
-                aria-label={`${label} — Sumit Karki`}
+                aria-label={`Sumit Karki on ${label}`}
                 className="grid h-11 w-11 place-items-center rounded-full border border-ink/10 bg-cream text-ink-soft transition hover:-translate-y-1 hover:border-coral hover:text-coral"
               >
                 <Icon size={18} />
               </a>
             ))}
-          </motion.div>
-        </header>
-
-        <motion.aside
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.6 }}
-          className="grid gap-4"
-        >
-          <article className="overflow-hidden rounded-3xl border border-ink/8 bg-cream shadow-[0_18px_40px_rgba(27,61,58,0.08)]">
-            <button
-              type="button"
-              onClick={() => setOpenFeatured((open) => !open)}
-              aria-expanded={openFeatured}
-              className="w-full p-5 text-left sm:p-6"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">
-                  Featured research
-                </p>
-                <FaChevronDown
-                  className={`mt-0.5 shrink-0 text-coral transition-transform duration-300 ${
-                    openFeatured ? 'rotate-180' : ''
-                  }`}
-                />
-              </div>
-              <h2 className="mt-3 font-display text-xl font-bold text-ink sm:text-2xl">
-                {featured.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                {featured.venue} · Mask R-CNN instance segmentation on field roadway imagery.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-teal">
-                  87.04% F1
-                </span>
-                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-teal">
-                  90.04% recall
-                </span>
-                <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-teal">
-                  1,540 images
-                </span>
-              </div>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">
-                {openFeatured ? 'Hide findings' : 'Open findings'}
-              </p>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {openFeatured && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="border-t border-ink/8 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-                    <p className="text-sm leading-relaxed text-ink-soft">{featured.method}</p>
-                    <p className="mt-3 text-sm text-ink">
-                      <span className="font-semibold">Dataset.</span> {featured.dataset}
-                    </p>
-                    <p className="mt-1.5 text-sm text-ink">
-                      <span className="font-semibold">Authors.</span> {featured.authors}
-                    </p>
-
-                    <div className="mt-5 space-y-3">
-                      {featured.metrics.map((metric) => (
-                        <div key={metric.label}>
-                          <div className="mb-1 flex justify-between text-xs font-semibold">
-                            <span>{metric.label}</span>
-                            <span className="text-teal">{metric.value}%</span>
-                          </div>
-                          <div className="h-2 overflow-hidden rounded-full bg-sand">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${metric.value}%` }}
-                              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                              className="h-full rounded-full bg-gradient-to-r from-coral to-teal"
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap gap-3">
-                      {featured.links.map((link) => (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream transition hover:bg-coral"
-                        >
-                          {link.label} <FaArrowRight size={11} />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </article>
-
-          <div className="grid grid-cols-2 gap-3">
-            {highlights.map((item) => {
-              const expanded = openHighlight === item.id;
-              return (
-                <div
-                  key={item.id}
-                  className={`col-span-2 rounded-2xl border border-ink/8 bg-cream/90 sm:col-span-1 ${
-                    expanded ? 'sm:col-span-2' : ''
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() => setOpenHighlight(expanded ? null : item.id)}
-                    className="w-full p-3.5 text-left sm:p-4"
-                  >
-                    <p className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-ink-soft">
-                      {item.label}
-                      <FaChevronDown
-                        className={`transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
-                      />
-                    </p>
-                    <p className="mt-1.5 text-sm font-semibold leading-snug text-ink">{item.value}</p>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {expanded && (
-                      <motion.p
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden px-3.5 pb-3.5 text-sm leading-relaxed text-ink-soft sm:px-4 sm:pb-4"
-                      >
-                        {item.detail}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
           </div>
-        </motion.aside>
+        </motion.div>
       </div>
-    </section>
-  );
-};
+
+      <motion.figure
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2, ease }}
+        className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-none"
+      >
+        <div className="absolute -inset-3 rotate-3 rounded-[2.4rem] bg-gradient-to-br from-coral/40 via-gold/30 to-teal/40" />
+        <div className="relative overflow-hidden rounded-[2rem] border-4 border-cream bg-sand shadow-[0_28px_60px_rgba(27,61,58,0.22)]">
+          <img
+            src={personalInfo.profileImage}
+            alt="Portrait of Sumit Karki, software engineering student at the University of Wisconsin–Green Bay"
+            width="900"
+            height="900"
+            fetchPriority="high"
+            decoding="async"
+            className="aspect-[4/5] w-full object-cover object-[50%_30%]"
+          />
+        </div>
+
+        {hero.badges.map((badge, index) => {
+          const Icon = badgeIcons[badge.icon];
+          return (
+            <motion.div
+              key={badge.detail}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.7 + index * 0.15, ease }}
+              className={`absolute ${badgePlacement[index]}`}
+            >
+              <div className="flex items-center gap-2.5 rounded-2xl border border-ink/8 bg-cream/95 py-2 pl-2 pr-3.5 shadow-[0_14px_30px_rgba(27,61,58,0.16)] backdrop-blur">
+                <span className={`grid h-9 w-9 place-items-center rounded-xl ${badgeTone[index]}`}>
+                  <Icon size={15} />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-[11px] font-medium text-ink-soft">{badge.label}</span>
+                  <span className="block text-sm font-semibold text-ink">{badge.detail}</span>
+                </span>
+              </div>
+            </motion.div>
+          );
+        })}
+        <figcaption className="sr-only">
+          Sumit Karki at the University of Wisconsin–Green Bay. HackPrinceton Fall 2026 winner, ICMLA 2026
+          co-author and founder of Togress.
+        </figcaption>
+      </motion.figure>
+    </div>
+
+    <motion.dl
+      {...fadeUp(0.6)}
+      className="relative z-10 mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-3 px-4 sm:mt-20 sm:px-6 lg:grid-cols-4"
+    >
+      {hero.stats.map((stat) => (
+        <div
+          key={stat.label}
+          className="flex flex-col-reverse rounded-2xl border border-ink/8 bg-cream/90 p-4 shadow-sm sm:p-5"
+        >
+          <dt className="mt-1 text-sm leading-snug text-ink-soft">{stat.label}</dt>
+          <dd className="text-3xl font-bold tabular-nums tracking-tight text-ink sm:text-4xl">
+            <CountUp end={stat.value} decimals={stat.decimals ?? 0} suffix={stat.suffix ?? ''} />
+          </dd>
+        </div>
+      ))}
+    </motion.dl>
+  </section>
+);
 
 export default Hero;

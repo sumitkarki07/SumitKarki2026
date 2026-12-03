@@ -7,14 +7,16 @@ const Footer = () => {
   const year = new Date().getFullYear();
   const links = [
     { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
     { name: 'Research', href: '#research' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Leadership', href: '#leadership' },
     { name: 'Contact', href: '#contact' },
-    { name: 'About this profile', href: '#faq' },
+    { name: 'FAQ', href: '#faq' },
   ];
 
   return (
-    <footer className="border-t border-ink/8 bg-sand/50 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12">
+    <footer className="border-t border-ink/8 bg-sand/50 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 xl:pr-24">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-3">
         <div>
           <a
@@ -26,16 +28,16 @@ const Footer = () => {
             className="inline-flex items-center gap-3"
           >
             <AgentMark className="h-12 w-12" />
-            <span className="font-display text-xl font-extrabold text-ink">Sumit Karki</span>
+            <span className="text-xl font-bold tracking-tight text-ink">Sumit Karki</span>
           </a>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
-            Sumit Karki (SK) is a software engineering student at the University of Wisconsin–Green Bay in Green Bay, Wisconsin. Web development on uwgb.edu, applied machine learning, and published research.
+            Sumit Karki (SK) builds AI that makes business systems intelligent. Software engineering student at the University of Wisconsin–Green Bay, applied-AI researcher and founder of Togress.
           </p>
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-ink">Explore</p>
-          <ul className="space-y-2">
+          <p className="mb-3 text-sm font-semibold text-ink">Explore</p>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
             {links.map((link) => (
               <li key={link.name}>
                 <a
@@ -54,7 +56,7 @@ const Footer = () => {
         </div>
 
         <div>
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-ink">Connect</p>
+          <p className="mb-3 text-sm font-semibold text-ink">Connect</p>
           <div className="flex gap-3">
             <a
               href={personalInfo.linkedin}
@@ -82,6 +84,7 @@ const Footer = () => {
               <FaEnvelope />
             </a>
           </div>
+
         </div>
       </div>
       <p className="mt-10 text-center text-sm text-ink-soft">

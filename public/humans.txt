@@ -4,13 +4,13 @@ Also known as: Sumit, Sumit Karki SK
 Site: https://www.sumit-karki.com.np/
 Location: Green Bay, Wisconsin, United States
 School: University of Wisconsin–Green Bay (UWGB)
-Role: Software Engineering Student, Student Web Developer (uwgb.edu)
+Role: Software Engineering Student, Applied-AI Researcher, Founder of Togress, Student Web Developer
 Contact: sumitkarki49@gmail.com
 LinkedIn: https://www.linkedin.com/in/sumit-karki-sk/
 GitHub: https://github.com/sumitkarki07
 
 /* SITE */
-Last update: 2026-09-22
+Last update: 2026-12-03
 Language: English
 Standards: HTML5, Schema.org Person, ProfilePage, ImageObject, FAQPage
 Doctype: HTML5

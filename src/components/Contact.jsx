@@ -36,12 +36,12 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="relative py-14 sm:py-20 lg:py-24">
+    <section id="contact" aria-labelledby="contact-title" className="relative bg-sand/40 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionTitle
-          eyebrow="Get in touch"
-          title="Let’s work together"
-          subtitle="Reach Sumit Karki in Green Bay, Wisconsin — open to internships, research collaborations, and software engineering opportunities."
+          id="contact-title"
+          title="Contact"
+          subtitle="I am open to software engineering and AI internships, research collaborations and product work. Feel free to reach out by email or through the form below."
         />
 
         <div className="grid gap-10 lg:grid-cols-2">
@@ -59,7 +59,7 @@ const Contact = () => {
                       <Icon />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs uppercase tracking-wider text-ink-soft">{item.label}</p>
+                      <p className="text-sm text-ink-soft">{item.label}</p>
                       <p className="break-words font-semibold text-ink">{item.value}</p>
                     </div>
                   </div>
