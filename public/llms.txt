@@ -100,7 +100,7 @@ UW–Green Bay’s first collegiate hackathon, October 17–18, 2026, at the STE
 - SmartCrop CMS — face-aware image cropping with MediaPipe. https://my-smart-crop-app.vercel.app
 - Weather Event Planner — NASA Space Apps. https://github.com/sumitkarki07/weather-alert-system
 - Invoice Management. https://github.com/sumitkarki07/InvoiceManagement
-- Lost & Found System. https://github.com/sumitkarki07/LostandFoundManagementSystem
+- AI-Powered Lost & Found System (2025) — an AI workflow built with n8n and LLM APIs that turns lost-and-found reports from a website form into structured records, matches new reports against open ones and handles follow-up automatically. Self-hosted and run locally.
 
 ## Photos
 

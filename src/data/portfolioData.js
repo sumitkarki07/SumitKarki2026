@@ -356,15 +356,14 @@ export const projects = [
     links: [{ label: "Code", href: "https://github.com/sumitkarki07/InvoiceManagement" }],
   },
   {
-    title: "Lost & Found System",
-    badge: "Desktop app",
+    title: "AI-Powered Lost & Found System",
+    badge: "AI automation · 2025",
     category: "Business system",
     description:
-      "Java desktop application for reporting and searching lost items, with an MVC architecture, a normalized MySQL schema and an admin workflow for managing records.",
-    techStack: ["Java", "JavaFX", "MySQL", "Maven"],
-    links: [
-      { label: "Code", href: "https://github.com/sumitkarki07/LostandFoundManagementSystem" },
-    ],
+      "An AI workflow that takes lost-and-found reports from a website form, turns them into structured records, matches new reports against open ones, and handles follow-up automatically.",
+    techStack: ["n8n", "LLM APIs", "Workflow Automation", "Self-hosted"],
+    links: [],
+    note: "Built and run locally",
   },
 ];
 

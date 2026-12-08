@@ -275,6 +275,7 @@ const Projects = () => (
                     </a>
                   );
                 })}
+                {project.note && <span className="text-sm font-medium text-ink-soft">{project.note}</span>}
               </div>
             </motion.article>
           );
